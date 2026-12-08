@@ -1,0 +1,33 @@
+{
+  "name": "guledgudda-backend",
+  "version": "1.0.0",
+  "description": "History storage + alarm evaluation backend for the Guledgudda SCADA dashboard (independent copy of navalgund-backend / aqua-watch-backend). Polls the plant API independently of the frontend, stores readings in PostgreSQL, evaluates alarm rules, and serves REST endpoints.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "db:local": "node scripts/local-postgres.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:import-sqlite": "node scripts/migrate-sqlite-to-pg.js",
+    "users": "node scripts/users.js",
+    "alarms:import": "node scripts/import-alarm-rules.js",
+    "db:reset": "node scripts/reset-db.js",
+    "poll:once": "node scripts/poll-once.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.10.0-beta.17"
+  }
+}

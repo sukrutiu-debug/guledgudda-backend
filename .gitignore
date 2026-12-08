@@ -1,0 +1,20 @@
+node_modules
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+.env
+.env.local
+*.log
+data/backups/
+.pgdata/
+.env.*
+!.env.example
+
+# Monthly archive files (src/archive.js) — real data, backed up separately
+data/archive/
+
+# Excel workbooks (alarm lists etc.) and Excel lock files — client data, kept out of git
+*.xlsx
+*.xls
+~$*
